@@ -4,7 +4,7 @@
 
 ## Демо
 
-Посилання додати після деплою на Vercel
+https://busfleet-shop.vercel.app/
 
 ## Технології
 
