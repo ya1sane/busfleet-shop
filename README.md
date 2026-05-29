@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# BusFleet Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Онлайн-маркетплейс (SPA) — фінальний проєкт з курсу «Веб-технології та веб-дизайн».
 
-Currently, two official plugins are available:
+## Демо
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Посилання додати після деплою на Vercel
 
-## React Compiler
+## Технології
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- React Router v6
+- Zustand (глобальний стан)
+- React Hook Form + Zod (валідація)
+- DummyJSON API
 
-## Expanding the ESLint configuration
+## Запуск локально
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    git clone https://github.com/ya1sane/busfleet-shop.git
+    cd busfleet-shop
+    npm install
+    npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Відкрий http://localhost:5173
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Структура проєкту
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    src/
+    components/
+        ui/          Button, Input, Modal, Badge, Card
+        layout/      Header, Layout
+        product/     ProductCard, ProductFilters
+        cart/        CartItem, CartSummary
+    pages/           Home, Product, Cart, Checkout, NotFound
+    hooks/           useProducts, useCart, useDebounce
+    store/           useCartStore, useSettingsStore
+    services/        api.ts
+    types/           TypeScript інтерфейси
+    router/          маршрути
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Функціонал
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Каталог товарів через DummyJSON API
+- Пошук з debounce
+- Фільтрація за категорією та сортування
+- Сторінка товару з галереєю та відгуками
+- Кошик з persist у localStorage
+- Оформлення замовлення з валідацією форми
+- Dark mode
+- Lazy loading сторінок
+- 404 сторінка
+- Адаптивний дизайн
